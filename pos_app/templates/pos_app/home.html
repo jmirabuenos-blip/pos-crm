@@ -1,0 +1,84 @@
+{% extends 'pos_app/base.html' %}
+
+{% block content %}
+<style>
+  .wrap { max-width: 520px; margin: 0 auto; padding: 2.5rem 0 2rem; }
+
+  .top { margin-bottom: 2rem; }
+  .top h1 { font-size: 22px; font-weight: 600; color: #1a1a18; margin: 0 0 6px; }
+  .top p { font-size: 14px; color: #888; margin: 0; line-height: 1.6; }
+
+  .chips { display: flex; gap: 8px; margin: 1.25rem 0; flex-wrap: wrap; }
+  .chip {
+    font-size: 12px; color: #666;
+    background: #f5f5f3; border: 1px solid #e8e8e8;
+    border-radius: 20px; padding: 4px 12px;
+  }
+
+  .card { background: #fff; border: 1px solid #e8e8e8; border-radius: 12px; }
+  .card-body { padding: 24px; }
+  .card-label { font-size: 13px; font-weight: 600; color: #1a1a18; margin: 0 0 3px; }
+  .card-sub { font-size: 13px; color: #999; margin: 0 0 18px; }
+
+  .btn-primary {
+    display: flex; align-items: center; gap: 8px;
+    width: 100%; background: #1a1a18; color: #fff; border: none;
+    border-radius: 8px; padding: 10px 16px; font-size: 13.5px; font-weight: 500;
+    text-decoration: none; cursor: pointer; box-sizing: border-box; margin-bottom: 8px;
+  }
+  .btn-primary:hover { background: #333; color: #fff; }
+
+  .btn-ghost {
+    display: flex; align-items: center; gap: 8px;
+    width: 100%; background: transparent; color: #555;
+    border: 1px solid #e0e0e0; border-radius: 8px;
+    padding: 10px 16px; font-size: 13.5px; font-weight: 500;
+    text-decoration: none; cursor: pointer; box-sizing: border-box;
+  }
+  .btn-ghost:hover { background: #f5f5f3; color: #222; }
+
+  .sep { display: flex; align-items: center; gap: 10px; margin: 10px 0; }
+  .sep hr { flex: 1; border: none; border-top: 1px solid #f0f0f0; }
+  .sep span { font-size: 12px; color: #ccc; }
+
+  .footer { text-align: center; margin-top: 1.5rem; font-size: 12px; color: #ccc; }
+</style>
+
+<div class="wrap">
+
+  <div class="top">
+    <h1>POS CRM</h1>
+    <p>Sales, customers, and inventory — all here.</p>
+    <div class="chips">
+      <span class="chip"><i class="fas fa-shopping-cart"></i> Point of Sale</span>
+      <span class="chip"><i class="fas fa-users"></i> Customers</span>
+      <span class="chip"><i class="fas fa-box"></i> Inventory</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      {% if not user.is_authenticated %}
+        <p class="card-label">Sign in</p>
+        <p class="card-sub">Continue to your account.</p>
+        <a href="{% url 'login' %}" class="btn-primary">
+          <i class="fas fa-sign-in-alt"></i> Login
+        </a>
+        <div class="sep"><hr><span>or</span><hr></div>
+        <a href="{% url 'register' %}" class="btn-ghost">
+          <i class="fas fa-user-plus"></i> Create an account
+        </a>
+      {% else %}
+        <p class="card-label">Hey, {{ user.username }}</p>
+        <p class="card-sub">Ready to go.</p>
+        <a href="{% url 'dashboard' %}" class="btn-primary">
+          <i class="fas fa-th"></i> Go to Dashboard
+        </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <p class="footer">POS CRM &copy; {% now "Y" %}</p>
+
+</div>
+{% endblock %}

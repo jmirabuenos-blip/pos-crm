@@ -1,0 +1,81 @@
+{% extends 'pos_app/base.html' %}
+
+{% block content %}
+<style>
+  .auth-wrap { padding: 2rem 0; max-width: 420px; margin: 0 auto; }
+
+  .top { margin-bottom: 1.75rem; }
+  .top h1 { font-size: 22px; font-weight: 600; color: #1a1a18; margin: 0 0 4px; }
+  .top p { font-size: 13.5px; color: #999; margin: 0; }
+
+  .auth-card { background: #fff; border: 1px solid #e8e8e8; border-radius: 12px; overflow: hidden; }
+  .auth-body { padding: 24px; }
+
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 13px; color: #555; margin-bottom: 6px; }
+  .field input {
+    width: 100%; padding: 9px 12px; border: 1px solid #e0e0e0;
+    border-radius: 8px; background: #fff; color: #111; font-size: 14px;
+    box-sizing: border-box; outline: none; transition: border-color 0.12s;
+  }
+  .field input:focus { border-color: #888; }
+
+  .btn-primary {
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    width: 100%; background: #1a1a18; color: #fff; border: none;
+    border-radius: 8px; padding: 10px 16px; font-size: 13.5px; font-weight: 500;
+    cursor: pointer; margin-top: 6px;
+  }
+  .btn-primary:hover { background: #333; }
+
+  .auth-footer { text-align: center; padding: 14px 24px; border-top: 1px solid #f2f2f2; font-size: 13px; color: #aaa; }
+  .auth-footer a { color: #1a1a18; font-weight: 500; text-decoration: none; }
+  .auth-footer a:hover { text-decoration: underline; }
+
+  .form-errors { background: #fde8e8; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; }
+  .form-errors p { font-size: 13px; color: #a02020; margin: 0; line-height: 1.6; }
+</style>
+
+<div class="auth-wrap">
+
+  <div class="top">
+    <h1>Sign in</h1>
+    <p>Enter your credentials to continue.</p>
+  </div>
+
+  <div class="auth-card">
+    <div class="auth-body">
+
+      {% if messages %}
+        {% for message in messages %}
+          {% if message.tags == 'error' %}
+          <div class="form-errors">
+            <p><i class="fas fa-exclamation-circle" style="margin-right:6px;"></i>{{ message }}</p>
+          </div>
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+
+      <form method="POST">
+        {% csrf_token %}
+        <div class="field">
+          <label for="id_username">Username</label>
+          <input type="text" name="username" id="id_username" required autofocus>
+        </div>
+        <div class="field">
+          <label for="id_password">Password</label>
+          <input type="password" name="password" id="id_password" required>
+        </div>
+        <button type="submit" class="btn-primary">
+          <i class="fas fa-sign-in-alt"></i> Login
+        </button>
+      </form>
+
+    </div>
+    <div class="auth-footer">
+      No account? <a href="{% url 'register' %}">Register here</a>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
